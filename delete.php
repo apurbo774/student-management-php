@@ -1,10 +1,11 @@
 <?php
 include 'db.php';
 
-$id = $_GET['id'];
+$id = (int) ($_GET['id'] ?? 0);
 
-mysqli_query($conn,
-"DELETE FROM students WHERE id=$id");
+$stmt = mysqli_prepare($conn, "DELETE FROM students WHERE id = ?");
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
 
-echo "Student Deleted Successfully";
-?>
+header('Location: index.php');
+exit;

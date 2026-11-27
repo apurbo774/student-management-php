@@ -1,7 +1,7 @@
 <?php
 include 'db.php';
 
-$result = mysqli_query($conn, "SELECT * FROM students");
+$result = mysqli_query($conn, "SELECT id, name, email, registration_no, department FROM students ORDER BY id DESC");
 ?>
 
 <h2>Student List</h2>
@@ -17,24 +17,20 @@ $result = mysqli_query($conn, "SELECT * FROM students");
     <th>Action</th>
 </tr>
 
-<?php while($row = mysqli_fetch_assoc($result)) { ?>
+<?php while ($row = mysqli_fetch_assoc($result)) { ?>
 
 <tr>
-    <td><?php echo $row['name']; ?></td>
-    <td><?php echo $row['email']; ?></td>
-    <td><?php echo $row['registration_no']; ?></td>
-    <td><?php echo $row['department']; ?></td>
+    <td><?php echo e($row['name']); ?></td>
+    <td><?php echo e($row['email']); ?></td>
+    <td><?php echo e($row['registration_no']); ?></td>
+    <td><?php echo e($row['department']); ?></td>
     <td>
-        <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a>
-
-        <a href="delete.php?id=<?php echo $row['id']; ?>">
-            Delete
-        </a>
+        <a href="edit.php?id=<?php echo (int) $row['id']; ?>">Edit</a>
+        <a href="delete.php?id=<?php echo (int) $row['id']; ?>"
+           onclick="return confirm('Delete this student?');">Delete</a>
     </td>
 </tr>
 
 <?php } ?>
 
 </table>
-
-
